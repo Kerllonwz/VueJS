@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Aritmética - VueJS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div class="calculator-container">
+            <h1>Calculadora Aritmética</h1>
+            
+            <div class="calculator-body">
+                <div class="input-group">
+                    <label for="number1">Primeiro Número:</label>
+                    <input 
+                        type="number" 
+                        id="number1" 
+                        v-model.number="number1" 
+                        placeholder="Digite o primeiro número"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label for="operation">Operação:</label>
+                    <select id="operation" v-model="operation">
+                        <option value="add">Adição (+)</option>
+                        <option value="subtract">Subtração (-)</option>
+                        <option value="multiply">Multiplicação (×)</option>
+                        <option value="divide">Divisão (÷)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="number2">Segundo Número:</label>
+                    <input 
+                        type="number" 
+                        id="number2" 
+                        v-model.number="number2" 
+                        placeholder="Digite o segundo número"
+                    />
+                </div>
+
+                <div class="result-container">
+                    <h2>Resultado:</h2>
+                    <div class="result">{{ formattedResult }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue.js 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
